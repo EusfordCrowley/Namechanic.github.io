@@ -2,7 +2,7 @@
    vi = tiếng Việt, en = tiếng Anh. Giữ dấu phẩy giữa các mục.
    Không đưa thông tin bí mật vào file này vì repo là công khai. */
 window.PROFILE = {
-  name: "Lê Khắc Nam",
+  name: { vi:"Lê Khắc Nam", en: "Le Khac Nam"},
   role: { vi: "Kỹ sư thiết kế cơ khí", en: "Mechanical Design Engineer" },
   intro: {
     vi: "Từ ý tưởng đến kết cấu. Đây là nơi tôi giới thiệu bản thân và lưu lại hành trình thiết kế cơ khí.",
