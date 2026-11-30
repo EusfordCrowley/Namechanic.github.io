@@ -73,12 +73,12 @@ function render() {
   document.documentElement.lang = language;
   const page = location.pathname.split("/").pop() || "index.html";
   const pageTitle = page === "cv.html" ? "CV" : page === "projects.html" ? t("workspace") : translated(PROFILE.role);
-  document.title = PROFILE.name + " | " + pageTitle;
-  document.querySelector('meta[name="description"]').content = PROFILE.name + " — " + pageTitle;
+  document.title = translated(PROFILE.name) + " | " + pageTitle;
+  document.querySelector('meta[name="description"]').content = translated(PROFILE.name) + " — " + pageTitle;
   document.querySelectorAll("[data-text]").forEach(el => { el.textContent = t(el.dataset.text); });
   $("language").textContent = language === "vi" ? "EN" : "VI";
   $("language").setAttribute("aria-label", t("language"));
-  setText("name", PROFILE.name);
+  setText("name", translated(PROFILE.name));
   setText("role", translated(PROFILE.role));
   setText("intro", translated(PROFILE.intro));
   setText("about", translated(PROFILE.about));
