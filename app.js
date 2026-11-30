@@ -5,7 +5,7 @@ const WORDS = {
   vi: {
     skip:"Đến nội dung", home:"Trang chủ", workspace:"Không gian cá nhân", contact:"Liên hệ",
     viewCV:"Xem CV", explore:"Mở không gian cá nhân", illustration:"Minh họa kỹ thuật — không phải dự án thực tế.",
-    profile:"HỒ SƠ CHUYÊN MÔN", download:"Tải CV (PDF)", openPDF:"Mở PDF riêng", pdfHint:"Nếu thiết bị không hiển thị PDF bên dưới, hãy chọn “Mở PDF riêng” hoặc “Tải CV”.", pdfFallback:"Trình duyệt này không hỗ trợ xem PDF trực tiếp.", phone:"Số điện thoại", comingSoon:"Sẽ cập nhật", noCV:"Chưa có file CV PDF.",
+    profile:"HỒ SƠ CHUYÊN MÔN", download:"Tải CV (PDF)", openPDF:"Mở PDF riêng", pdfHint:"Bản xem hiển thị toàn trang. Bấm vào CV để mở ảnh lớn, hoặc tải PDF gốc.", pdfFallback:"Trình duyệt này không hỗ trợ xem PDF trực tiếp.", phone:"Số điện thoại", comingSoon:"Sẽ cập nhật", noCV:"Chưa có file CV PDF.",
     archive:"THIẾT KẾ / LƯU TRỮ", publicProjects:"Dự án công khai", 
      
         
@@ -21,7 +21,7 @@ const WORDS = {
   en: {
     skip:"Skip to content", home:"Home", workspace:"Personal space", contact:"Contact",
     viewCV:"View CV", explore:"Open personal space", illustration:"Engineering illustration — not a real project.",
-    profile:"PROFESSIONAL PROFILE", download:"Download CV (PDF)", openPDF:"Open PDF in a new tab", pdfHint:"If the PDF is not displayed below, open it in a new tab or download the file.", pdfFallback:"This browser does not support inline PDF viewing.", phone:"Phone", comingSoon:"Coming soon", noCV:"No CV PDF added yet.",
+    profile:"PROFESSIONAL PROFILE", download:"Download CV (PDF)", openPDF:"Open PDF in a new tab", pdfHint:"Full-page preview. Tap the CV to open the full-size image, or download the original PDF.", pdfFallback:"This browser does not support inline PDF viewing.", phone:"Phone", comingSoon:"Coming soon", noCV:"No CV PDF added yet.",
     archive:"DESIGN / ARCHIVE", publicProjects:"Public projects", 
      
         
@@ -83,13 +83,11 @@ function render() {
   setText("intro", translated(PROFILE.intro));
   setText("about", translated(PROFILE.about));
   setText("drawing-title", t("illustration"));
-  if ($("cv-viewer")) {
+  if ($("cv-preview-image")) {
     const url = safeURL(PROFILE.cvFile);
     $("cv-download").href = url;
     $("cv-open").href = url;
-    // Không tải lại PDF mỗi lần đổi ngôn ngữ nếu đường dẫn không thay đổi.
-    if ($("cv-viewer").data !== url) $("cv-viewer").data = url;
-    $("cv-viewer").setAttribute("aria-label", language === "vi" ? "Xem CV PDF" : "CV PDF viewer");
+    $("cv-preview-image").alt = language === "vi" ? "CV Lê Khắc Nam — bản xem toàn trang" : "Le Khac Nam CV — full-page preview";
   }
   if ($("public-projects")) {
     const area = $("public-projects");

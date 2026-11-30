@@ -31,10 +31,11 @@ Nếu cần dấu ngoặc kép trong câu, dùng dấu nháy đơn bên trong ho
 | HUONG-DAN.md | Hướng dẫn này |
 
 ## Thay CV PDF
-- File đang dùng: **assets/LeKhacNam_CV.pdf**. Trang CV có khung PDF, nút mở riêng và nút tải xuống.
+- File đang dùng: **assets/LeKhacNam_CV.pdf**. Trang CV có ảnh xem toàn trang, nút mở riêng và nút tải xuống.
 - Để cập nhật CV, mở thư mục **assets** trong GitHub → **Add file → Upload files**, tải file PDF mới cùng tên rồi commit.
 - Nếu đổi tên file, sửa **cvFile** trong content.js và các liên kết PDF dự phòng trong cv.html.
-- Khung xem dùng trình xem PDF của trình duyệt. Một số điện thoại không hỗ trợ nhúng PDF; dùng nút mở riêng hoặc tải xuống.
+- Bản xem dùng ảnh **assets/cv-page.png**, được xuất từ PDF. Ảnh tự co vừa màn hình và hiển thị trên điện thoại; bấm ảnh để mở kích thước lớn.
+- Mỗi lần đổi PDF, cần xuất lại ảnh PNG toàn trang (khoảng 1500–2000 px) và thay assets/cv-page.png để bản xem khớp PDF.
 - Nút Việt/Anh đổi giao diện, không dịch nội dung bên trong file PDF.
 - Thông tin liên hệ nằm trong **index.html**, ở phần **contact-list**. Điền URL Facebook/LinkedIn bằng thẻ liên kết khi có.
 - Đổi số điện thoại nhớ sửa cả phần hiển thị và href="tel:..."; email sửa cả phần hiển thị và href="mailto:...".

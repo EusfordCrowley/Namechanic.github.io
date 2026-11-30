@@ -60,12 +60,11 @@ nav a[aria-current="page"] { color: var(--accent); border-bottom: 2px solid var(
 main { min-height: calc(100vh - 180px); }
 section > h1 { font-size: clamp(36px, 5vw, 56px); }
 
-/* Khung PDF: chiều cao đủ để đọc, có thanh cuộn của trình xem PDF. */
-.pdf-viewer { display: block; width: 100%; height: 85vh; min-height: 520px; border: 1px solid var(--line); background: #e4e7eb; color: #152536; }
-.pdf-viewer p { padding: 24px; }
-.pdf-viewer a { color: #075e70; }
+/* Ảnh CV vừa toàn trang trên màn hình; bấm ảnh để xem lớn. */
+.cv-preview { display: block; text-align: center; }
+.cv-preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 150px); margin: 0 auto; background: white; box-shadow: 0 8px 30px #0004; }
 .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
 .contact-list > div { border: 1px solid var(--line); padding: 20px; }
 .contact-list dt { color: var(--muted); font-size: 15px; }
 .contact-list dd { margin: 8px 0 0; overflow-wrap: anywhere; }
-@media (max-width: 600px) { .contact-list { grid-template-columns: 1fr; } .pdf-viewer { min-height: 480px; } }
+@media (max-width: 600px) { .contact-list { grid-template-columns: 1fr; } }

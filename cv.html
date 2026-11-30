@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio của Lê Khắc Nam — Kỹ sư thiết kế cơ khí.">
   <title>CV | Lê Khắc Nam</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <!-- Thứ tự quan trọng: đọc nội dung trước, chạy chức năng sau. -->
-  <script src="content.js?v=4" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="content.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main-content" data-text="skip">Đến nội dung</a>
@@ -27,12 +27,11 @@
         <a id="cv-open" class="button secondary" href="assets/LeKhacNam_CV.pdf" target="_blank" rel="noopener" data-text="openPDF">Mở PDF riêng</a>
         <a id="cv-download" class="button" href="assets/LeKhacNam_CV.pdf" download="LeKhacNam_CV.pdf" data-text="download">Tải CV (PDF)</a>
       </div></div>
-      <!-- Khung dùng trình xem PDF của trình duyệt. Không chuyển nội dung PDF thành HTML. -->
-      <p class="muted" data-text="pdfHint">Nếu thiết bị không hiển thị PDF bên dưới, hãy chọn “Mở PDF riêng” hoặc “Tải CV”.</p>
-      <object id="cv-viewer" class="pdf-viewer" data="assets/LeKhacNam_CV.pdf" type="application/pdf" aria-label="CV PDF">
-        <p><span data-text="pdfFallback">Trình duyệt này không hỗ trợ xem PDF trực tiếp.</span>
-        <a href="assets/LeKhacNam_CV.pdf" target="_blank" rel="noopener" data-text="openPDF">Mở PDF riêng</a></p>
-      </object>
+      <!-- Ảnh xuất trực tiếp từ PDF: xem được trên điện thoại, không có vùng cuộn PDF riêng. -->
+      <p class="muted" data-text="pdfHint">Bản xem hiển thị toàn trang. Bấm vào CV để mở ảnh lớn, hoặc tải PDF gốc.</p>
+      <a class="cv-preview" href="assets/cv-page.png" target="_blank" rel="noopener" aria-label="Mở ảnh CV đầy đủ">
+        <img id="cv-preview-image" src="assets/cv-page.png" width="1530" height="1980" alt="CV Lê Khắc Nam — bản xem toàn trang">
+      </a>
     </section>
 </main>
   <footer>© <span id="year"></span> Lê Khắc Nam · <span data-text="footer">Thiết kế từ từng chi tiết.</span></footer>
