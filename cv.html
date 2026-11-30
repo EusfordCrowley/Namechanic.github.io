@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio của Lê Khắc Nam — Kỹ sư thiết kế cơ khí.">
+  <title>CV | Lê Khắc Nam</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Thứ tự quan trọng: đọc nội dung trước, chạy chức năng sau. -->
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main-content" data-text="skip">Đến nội dung</a>
+  <header>
+    <a class="brand" href="index.html">NAM<span> / </span>MECHANICAL</a>
+    <nav aria-label="Menu">
+      <a href="index.html" data-text="home">Trang chủ</a>
+      <a href="cv.html">CV</a>
+      <a href="projects.html" data-text="workspace">Không gian cá nhân</a>
+    </nav>
+    <button id="language" type="button" aria-label="Switch to English">EN</button>
+  </header>
+  <main id="main-content">
+<section id="cv">
+      <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h1>CV</h1></div><a id="cv-download" class="button" hidden data-text="download">Mở CV (PDF)</a></div>
+      <p id="about" class="lead"></p><p id="cv-missing" class="muted" data-text="noCV">Chưa có file CV PDF.</p>
+      <div id="cv-cards" class="cards"></div>
+    </section>
+</main>
+  <footer>© <span id="year"></span> Lê Khắc Nam · <span data-text="footer">Thiết kế từ từng chi tiết.</span></footer>
+</body>
+</html>

@@ -11,26 +11,24 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#home" data-text="skip">Đến nội dung</a>
+  <a class="skip" href="#main-content" data-text="skip">Đến nội dung</a>
   <header>
-    <a class="brand" href="#home">NAM<span> / </span>MECHANICAL</a>
+    <a class="brand" href="index.html">NAM<span> / </span>MECHANICAL</a>
     <nav aria-label="Menu">
-      <a href="#home" data-text="home">Trang chủ</a>
-      <a href="#cv">CV</a>
-      <a href="#workspace" data-text="workspace">Không gian cá nhân</a>
-      <a href="#contact" data-text="contact">Liên hệ</a>
+      <a href="index.html" data-text="home">Trang chủ</a>
+      <a href="cv.html">CV</a>
+      <a href="projects.html" data-text="workspace">Không gian cá nhân</a>
     </nav>
     <button id="language" type="button" aria-label="Switch to English">EN</button>
   </header>
-  <main>
-    <!-- TRANG CHỦ: chữ lấy từ content.js; hình minh họa tạo bằng SVG. -->
-    <section id="home" class="hero">
+  <main id="main-content">
+<section id="home" class="hero">
       <div>
         <p class="eyebrow">PORTFOLIO / ENGINEERING</p>
         <h1 id="name">Lê Khắc Nam</h1>
         <h2 id="role"></h2>
         <p id="intro" class="lead"></p>
-        <div class="actions"><a class="button" href="#cv" data-text="viewCV">Xem CV</a><a class="button secondary" href="#workspace" data-text="explore">Mở không gian cá nhân</a></div>
+        <div class="actions"><a class="button" href="cv.html" data-text="viewCV">Xem CV</a><a class="button secondary" href="projects.html" data-text="explore">Mở không gian cá nhân</a></div>
       </div>
       <figure class="drawing">
         <svg viewBox="0 0 440 400" role="img" aria-labelledby="drawing-title">
@@ -48,33 +46,8 @@
         <figcaption data-text="illustration">Minh họa kỹ thuật — không phải dự án thực tế.</figcaption>
       </figure>
     </section>
-    <!-- CV: tải PDF lên assets/ rồi khai báo cvFile trong content.js. -->
-    <section id="cv">
-      <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h2>CV</h2></div><a id="cv-download" class="button" hidden data-text="download">Mở CV (PDF)</a></div>
-      <p id="about" class="lead"></p><p id="cv-missing" class="muted" data-text="noCV">Chưa có file CV PDF.</p>
-      <div id="cv-cards" class="cards"></div>
-    </section>
-    <!-- DỰ ÁN CÔNG KHAI từ content.js. Sổ tay bên dưới chỉ lưu trên thiết bị. -->
-    <section id="workspace">
-      <p class="eyebrow" data-text="archive">THIẾT KẾ / LƯU TRỮ</p>
-      <h2 data-text="workspace">Không gian cá nhân</h2>
-      <h3 data-text="publicProjects">Dự án công khai</h3>
-      <div id="public-projects" class="cards"></div>
-      <div class="notebook">
-        <div class="section-heading"><h3 data-text="notebook">Sổ tay trên thiết bị này</h3><button id="export" class="secondary" data-text="export">Xuất bản sao JSON</button></div>
-        <p class="muted" data-text="localNote">Dự án lưu trong trình duyệt này, không tải lên GitHub và không đồng bộ giữa các máy. Hãy xuất bản sao định kỳ. Đây không phải kho lưu trữ có mật khẩu; tránh lưu dữ liệu mật.</p>
-        <form id="project-form">
-          <label><span data-text="title">Tên dự án</span><input id="project-title" maxlength="120" required></label>
-          <label><span data-text="description">Mô tả / ghi chú</span><textarea id="project-description" rows="3" maxlength="5000" required></textarea></label>
-          <label><span data-text="url">Đường dẫn tài liệu (không bắt buộc)</span><input id="project-url" type="url" placeholder="https://..." maxlength="2000"></label>
-          <div class="actions"><button type="submit" id="save" data-text="save">Lưu dự án</button><button type="button" id="cancel" class="secondary" hidden data-text="cancel">Hủy sửa</button></div>
-        </form>
-        <p id="message" role="status"></p><div id="local-projects" class="cards"></div>
-        <label class="import"><span data-text="import">Khôi phục từ bản sao JSON</span><input id="import" type="file" accept=".json,application/json"></label>
-      </div>
-    </section>
-    <section id="contact"><p class="eyebrow" data-text="contact">Liên hệ</p><h2 data-text="connect">Kết nối & trao đổi</h2><p data-text="contactNote">Thông tin liên hệ sẽ được cập nhật. Theo dõi tôi trên GitHub.</p><a href="https://github.com/EusfordCrowley" rel="noopener noreferrer" target="_blank">GitHub / EusfordCrowley</a></section>
-  </main>
+<section id="contact"><p class="eyebrow" data-text="contact">Liên hệ</p><h2 data-text="connect">Kết nối & trao đổi</h2><p data-text="contactNote">Thông tin liên hệ sẽ được cập nhật. Theo dõi tôi trên GitHub.</p><a href="https://github.com/EusfordCrowley" rel="noopener noreferrer" target="_blank">GitHub / EusfordCrowley</a></section>
+</main>
   <footer>© <span id="year"></span> Lê Khắc Nam · <span data-text="footer">Thiết kế từ từng chi tiết.</span></footer>
 </body>
 </html>

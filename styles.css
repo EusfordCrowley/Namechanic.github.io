@@ -8,7 +8,7 @@
   --line: #30465d;       /* Đường viền */
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 125px; }
+html { scroll-padding-top: 125px; }
 body { margin: 0; color: var(--text); background: var(--background); font: 17px/1.7 system-ui, sans-serif; }
 a { color: var(--accent); }
 button, input, textarea { font: inherit; }
@@ -43,13 +43,7 @@ figcaption { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 1
 .card { padding: 24px; background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--accent); overflow-wrap: anywhere; }
 .card p { color: var(--muted); white-space: pre-wrap; }
 .card h3 { margin-top: 0; }
-.card .actions button { font-size: 14px; }
-.notebook { margin-top: 50px; border: 1px solid var(--line); padding: 28px; }
-label { display: block; margin: 16px 0; }
-input, textarea { display: block; width: 100%; background: var(--background); color: var(--text); border: 1px solid var(--line); padding: 10px 12px; border-radius: 4px; margin-top: 6px; }
-textarea { resize: vertical; }
-.import { font-size: 15px; max-width: 450px; }
-#message { color: var(--accent); }
+
 footer { padding: 28px 24px; text-align: center; color: var(--muted); font-size: 14px; }
 .skip { position: absolute; top: -100px; }.skip:focus { top: 8px; z-index: 4; background: var(--panel); padding: 10px; }
 @media (max-width: 800px) {
@@ -58,6 +52,10 @@ footer { padding: 28px 24px; text-align: center; color: var(--muted); font-size:
   .hero { grid-template-columns: 1fr; padding-top: 40px; }
   .cards { grid-template-columns: 1fr; }
   section { padding: 45px 0; }
-  .notebook { padding: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+/* Menu: gạch chân mục của trang đang mở. */
+nav a[aria-current="page"] { color: var(--accent); border-bottom: 2px solid var(--accent); }
+main { min-height: calc(100vh - 180px); }
+section > h1 { font-size: clamp(36px, 5vw, 56px); }

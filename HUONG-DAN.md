@@ -24,8 +24,10 @@ Nếu cần dấu ngoặc kép trong câu, dùng dấu nháy đơn bên trong ho
 | --- | --- |
 | content.js | Tên, giới thiệu, CV và dự án công khai — ưu tiên sửa file này |
 | styles.css | Màu sắc, kích cỡ chữ, bố cục; biến màu nằm ngay đầu file |
-| index.html | Khung trang và các mục điều hướng |
-| app.js | Nút Việt/Anh, lưu/sửa/xóa dự án, sao lưu — thường không cần sửa |
+| index.html | Trang chủ, gồm giới thiệu và liên hệ |
+| cv.html | Trang CV riêng |
+| projects.html | Trang Không gian cá nhân, hiển thị dự án công khai |
+| app.js | Đổi ngôn ngữ, hiển thị CV và dự án — thường không cần sửa |
 | HUONG-DAN.md | Hướng dẫn này |
 
 ## Đưa CV lên website
@@ -47,17 +49,12 @@ projects: [
 ```
 Để thêm nhiều dự án, sao chép toàn bộ khối từ { đến } và thêm dấu phẩy giữa các khối. Không có tài liệu thì dùng `url: ""`. Chỉ dùng đường dẫn http/https.
 
-## Không gian cá nhân hoạt động thế nào?
-- **Dự án công khai** lấy từ content.js, ai truy cập cũng xem được.
-- **Sổ tay trên thiết bị này** cho thêm, sửa, xóa tên dự án, ghi chú và đường dẫn tài liệu.
-- Sổ tay dùng localStorage: dữ liệu ở trình duyệt hiện tại, không gửi lên server/GitHub, không đồng bộ giữa máy tính và điện thoại.
-- Không có tài khoản, mật khẩu hay lưu file CAD/PDF trên server. Đường dẫn chỉ là liên kết đến nơi bạn đã lưu tài liệu.
-- Người dùng khác trên cùng hồ sơ trình duyệt có thể xem sổ tay. Đừng lưu bí mật, thông tin khách hàng hoặc tài liệu nhạy cảm.
-- Bấm **Xuất bản sao JSON** định kỳ, nhất là trước khi xóa dữ liệu trình duyệt. Chuyển máy bằng cách xuất rồi **Khôi phục từ bản sao JSON** trên máy mới.
-- Khôi phục sẽ **thêm** dự án vào danh sách, không ghi đè; nhập cùng file nhiều lần sẽ tạo bản trùng.
-- Ngôn ngữ được ghi nhớ khi trình duyệt cho phép. Ghi chú do bạn nhập giữ nguyên ngôn ngữ gốc, không tự dịch.
-- Nếu trình duyệt chặn lưu trữ hoặc hết dung lượng, website sẽ báo không lưu được. Đừng đóng trang khi chưa giữ bản sao.
-- GitHub Pages là hosting tĩnh. Muốn tài khoản riêng, lưu file và đồng bộ nhiều máy cần thêm dịch vụ phía máy chủ.
+## Các trang hoạt động thế nào?
+- Menu mở file HTML riêng: index.html (Trang chủ), cv.html (CV), projects.html (Không gian cá nhân).
+- Liên hệ nằm trên Trang chủ, không có trang Liên hệ riêng.
+- Đổi Việt/Anh ở bất kỳ trang nào; lựa chọn được ghi nhớ khi chuyển trang.
+- Dự án lấy từ danh sách projects trong content.js và hiển thị công khai.
+- Không còn sổ tay, biểu mẫu nhập dự án hay chức năng lưu dự án trong trình duyệt.
 
 ## Đổi màu
 Mở styles.css, sửa các mã màu trong :root ở đầu file, ví dụ:
@@ -67,5 +64,5 @@ Mở styles.css, sửa các mã màu trong :root ở đầu file, ví dụ:
 
 ## Khi sửa nhầm
 Vào lịch sử **History** của file để xem bản trước. Có thể sao chép nội dung cũ và commit lại.
-Đổi tên mục điều hướng cần đổi cả href="#..." và id="..." tương ứng trong index.html.
+Đổi tên mục điều hướng trong app.js (các chữ vi/en). Nếu đổi đường dẫn trang, sửa liên kết href tương ứng trong cả 3 file HTML.
 Luôn thử nút Việt/Anh và thử xem trên điện thoại sau khi sửa.
