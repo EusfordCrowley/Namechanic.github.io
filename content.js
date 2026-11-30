@@ -9,7 +9,7 @@ window.PROFILE = {
     en: "From concept to structure. A place to introduce myself and document my mechanical design journey."
   },
   // Điền đường dẫn PDF sau khi tải CV lên repo, ví dụ: "assets/CV-Nam.pdf"
-  cvFile: "",
+  cvFile: "assets/LeKhacNam_CV.pdf",
   about: {
     vi: "Tôi là Lê Khắc Nam, kỹ sư thiết kế cơ khí. Thông tin kinh nghiệm và chuyên môn sẽ được bổ sung.",
     en: "I am Lê Khắc Nam, a mechanical design engineer. Experience and specialization details will be added."

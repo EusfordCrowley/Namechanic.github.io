@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio của Lê Khắc Nam — Kỹ sư thiết kế cơ khí.">
   <title>CV | Lê Khắc Nam</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <!-- Thứ tự quan trọng: đọc nội dung trước, chạy chức năng sau. -->
-  <script src="content.js" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="content.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main-content" data-text="skip">Đến nội dung</a>
@@ -23,9 +23,16 @@
   </header>
   <main id="main-content">
 <section id="cv">
-      <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h1>CV</h1></div><a id="cv-download" class="button" hidden data-text="download">Mở CV (PDF)</a></div>
-      <p id="about" class="lead"></p><p id="cv-missing" class="muted" data-text="noCV">Chưa có file CV PDF.</p>
-      <div id="cv-cards" class="cards"></div>
+      <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h1>CV</h1></div><div class="actions">
+        <a id="cv-open" class="button secondary" href="assets/LeKhacNam_CV.pdf" target="_blank" rel="noopener" data-text="openPDF">Mở PDF riêng</a>
+        <a id="cv-download" class="button" href="assets/LeKhacNam_CV.pdf" download="LeKhacNam_CV.pdf" data-text="download">Tải CV (PDF)</a>
+      </div></div>
+      <!-- Khung dùng trình xem PDF của trình duyệt. Không chuyển nội dung PDF thành HTML. -->
+      <p class="muted" data-text="pdfHint">Nếu thiết bị không hiển thị PDF bên dưới, hãy chọn “Mở PDF riêng” hoặc “Tải CV”.</p>
+      <object id="cv-viewer" class="pdf-viewer" data="assets/LeKhacNam_CV.pdf" type="application/pdf" aria-label="CV PDF">
+        <p><span data-text="pdfFallback">Trình duyệt này không hỗ trợ xem PDF trực tiếp.</span>
+        <a href="assets/LeKhacNam_CV.pdf" target="_blank" rel="noopener" data-text="openPDF">Mở PDF riêng</a></p>
+      </object>
     </section>
 </main>
   <footer>© <span id="year"></span> Lê Khắc Nam · <span data-text="footer">Thiết kế từ từng chi tiết.</span></footer>

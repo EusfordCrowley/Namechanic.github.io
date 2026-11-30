@@ -30,11 +30,14 @@ Nếu cần dấu ngoặc kép trong câu, dùng dấu nháy đơn bên trong ho
 | app.js | Đổi ngôn ngữ, hiển thị CV và dự án — thường không cần sửa |
 | HUONG-DAN.md | Hướng dẫn này |
 
-## Đưa CV lên website
-1. Trong repo chọn **Add file → Upload files**, tải lên PDF, ví dụ **CV-Nam.pdf**.
-2. Trong content.js đổi `cvFile: ""` thành `cvFile: "CV-Nam.pdf"`.
-3. Commit thay đổi. Nút mở PDF sẽ xuất hiện trong mục CV.
-4. Các mục kinh nghiệm/học vấn/kỹ năng chỉnh trong danh sách **cv**. Không có thông tin giả được điền sẵn.
+## Thay CV PDF
+- File đang dùng: **assets/LeKhacNam_CV.pdf**. Trang CV có khung PDF, nút mở riêng và nút tải xuống.
+- Để cập nhật CV, mở thư mục **assets** trong GitHub → **Add file → Upload files**, tải file PDF mới cùng tên rồi commit.
+- Nếu đổi tên file, sửa **cvFile** trong content.js và các liên kết PDF dự phòng trong cv.html.
+- Khung xem dùng trình xem PDF của trình duyệt. Một số điện thoại không hỗ trợ nhúng PDF; dùng nút mở riêng hoặc tải xuống.
+- Nút Việt/Anh đổi giao diện, không dịch nội dung bên trong file PDF.
+- Thông tin liên hệ nằm trong **index.html**, ở phần **contact-list**. Điền URL Facebook/LinkedIn bằng thẻ liên kết khi có.
+- Đổi số điện thoại nhớ sửa cả phần hiển thị và href="tel:..."; email sửa cả phần hiển thị và href="mailto:...".
 
 ## Thêm dự án công khai
 Trong content.js thay `projects: []` bằng ví dụ dưới, rồi thay nội dung:
