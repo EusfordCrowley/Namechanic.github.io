@@ -4,7 +4,7 @@
 const WORDS = {
   vi: {
     skip:"Đến nội dung", home:"Trang chủ", workspace:"Không gian cá nhân", contact:"Liên hệ",
-    viewCV:"Xem CV", explore:"Mở không gian cá nhân", illustration:"Minh họa kỹ thuật — không phải dự án thực tế.",
+    viewCV:"Xem Information", languageCredentials:"BẰNG CẤP NGOẠI NGỮ", explore:"Mở không gian cá nhân", illustration:"Minh họa kỹ thuật — không phải dự án thực tế.",
     profile:"HỒ SƠ CHUYÊN MÔN", download:"Tải CV (PDF)", openPDF:"Mở PDF riêng", pdfHint:"Bản xem hiển thị toàn trang. Bấm vào CV để mở ảnh lớn, hoặc tải PDF gốc.", pdfFallback:"Trình duyệt này không hỗ trợ xem PDF trực tiếp.", phone:"Số điện thoại", comingSoon:"Sẽ cập nhật", noCV:"Chưa có file CV PDF.",
     archive:"THIẾT KẾ / LƯU TRỮ", publicProjects:"Dự án công khai", 
      
@@ -20,7 +20,7 @@ const WORDS = {
   },
   en: {
     skip:"Skip to content", home:"Home", workspace:"Personal space", contact:"Contact",
-    viewCV:"View CV", explore:"Open personal space", illustration:"Engineering illustration — not a real project.",
+    viewCV:"View Information", languageCredentials:"LANGUAGE QUALIFICATIONS", explore:"Open personal space", illustration:"Engineering illustration — not a real project.",
     profile:"PROFESSIONAL PROFILE", download:"Download CV (PDF)", openPDF:"Open PDF in a new tab", pdfHint:"Full-page preview. Tap the CV to open the full-size image, or download the original PDF.", pdfFallback:"This browser does not support inline PDF viewing.", phone:"Phone", comingSoon:"Coming soon", noCV:"No CV PDF added yet.",
     archive:"DESIGN / ARCHIVE", publicProjects:"Public projects", 
      
@@ -72,7 +72,7 @@ function setText(id, text) { if ($(id)) $(id).textContent = text; }
 function render() {
   document.documentElement.lang = language;
   const page = location.pathname.split("/").pop() || "index.html";
-  const pageTitle = page === "cv.html" ? "CV" : page === "projects.html" ? t("workspace") : translated(PROFILE.role);
+  const pageTitle = page === "cv.html" ? "Information" : page === "projects.html" ? t("workspace") : translated(PROFILE.role);
   document.title = translated(PROFILE.name) + " | " + pageTitle;
   document.querySelector('meta[name="description"]').content = translated(PROFILE.name) + " — " + pageTitle;
   document.querySelectorAll("[data-text]").forEach(el => { el.textContent = t(el.dataset.text); });
@@ -88,6 +88,11 @@ function render() {
     $("cv-download").href = url;
     $("cv-open").href = url;
     $("cv-preview-image").alt = language === "vi" ? "CV Lê Khắc Nam — bản xem toàn trang" : "Le Khac Nam CV — full-page preview";
+  }
+  // Chỉ hiển thị chứng chỉ ở section Language của trang Information.
+  if ($("language-cards")) {
+    $("language-cards").replaceChildren();
+    PROFILE.languages.forEach(item => $("language-cards").append(makeCard(item)));
   }
   if ($("public-projects")) {
     const area = $("public-projects");

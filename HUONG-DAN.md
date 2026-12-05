@@ -25,13 +25,13 @@ Nếu cần dấu ngoặc kép trong câu, dùng dấu nháy đơn bên trong ho
 | content.js | Tên, giới thiệu, CV và dự án công khai — ưu tiên sửa file này |
 | styles.css | Màu sắc, kích cỡ chữ, bố cục; biến màu nằm ngay đầu file |
 | index.html | Trang chủ, gồm giới thiệu và liên hệ |
-| cv.html | Trang CV riêng |
+| cv.html | Trang Information (gồm CV và Language) |
 | projects.html | Trang Không gian cá nhân, hiển thị dự án công khai |
 | app.js | Đổi ngôn ngữ, hiển thị CV và dự án — thường không cần sửa |
 | HUONG-DAN.md | Hướng dẫn này |
 
 ## Thay CV PDF
-- File đang dùng: **assets/LeKhacNam_CV.pdf**. Trang CV có ảnh xem toàn trang, nút mở riêng và nút tải xuống.
+- File đang dùng: **assets/LeKhacNam_CV.pdf**. Trang Information có ảnh xem toàn trang, nút mở riêng và nút tải xuống.
 - Để cập nhật CV, mở thư mục **assets** trong GitHub → **Add file → Upload files**, tải file PDF mới cùng tên rồi commit.
 - Nếu đổi tên file, sửa **cvFile** trong content.js và các liên kết PDF dự phòng trong cv.html.
 - Bản xem dùng ảnh **assets/cv-page.png**, được xuất từ PDF. Ảnh tự co vừa màn hình và hiển thị trên điện thoại; bấm ảnh để mở kích thước lớn.
@@ -54,7 +54,7 @@ projects: [
 Để thêm nhiều dự án, sao chép toàn bộ khối từ { đến } và thêm dấu phẩy giữa các khối. Không có tài liệu thì dùng `url: ""`. Chỉ dùng đường dẫn http/https.
 
 ## Các trang hoạt động thế nào?
-- Menu mở file HTML riêng: index.html (Trang chủ), cv.html (CV), projects.html (Không gian cá nhân).
+- Menu mở file HTML riêng: index.html (Trang chủ), cv.html (Information), projects.html (Không gian cá nhân).
 - Liên hệ nằm trên Trang chủ, không có trang Liên hệ riêng.
 - Đổi Việt/Anh ở bất kỳ trang nào; lựa chọn được ghi nhớ khi chuyển trang.
 - Dự án lấy từ danh sách projects trong content.js và hiển thị công khai.
@@ -70,3 +70,13 @@ Mở styles.css, sửa các mã màu trong :root ở đầu file, ví dụ:
 Vào lịch sử **History** của file để xem bản trước. Có thể sao chép nội dung cũ và commit lại.
 Đổi tên mục điều hướng trong app.js (các chữ vi/en). Nếu đổi đường dẫn trang, sửa liên kết href tương ứng trong cả 3 file HTML.
 Luôn thử nút Việt/Anh và thử xem trên điện thoại sau khi sửa.
+
+
+## Sửa bằng cấp ngoại ngữ
+Trong **content.js**, sửa danh sách **languages**. Mỗi mục có:
+- **title.vi / title.en**: tên ngoại ngữ.
+- **description.vi / description.en**: tên chứng chỉ và điểm / cấp độ.
+- **url**: đường dẫn ảnh hoặc PDF chứng chỉ nếu muốn hiển thị nút mở tài liệu; chưa có thì để "".
+
+Thông tin ban đầu lấy từ CV: TOEIC Listening & Reading 780, JLPT N5.
+Menu hiển thị **Information**; file vẫn là **cv.html** để liên kết đã chia sẻ tiếp tục hoạt động.

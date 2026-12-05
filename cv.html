@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio của Lê Khắc Nam — Kỹ sư thiết kế cơ khí.">
-  <title>CV | Lê Khắc Nam</title>
+  <title>Information | Lê Khắc Nam</title>
   <link rel="stylesheet" href="styles.css?v=5">
   <!-- Thứ tự quan trọng: đọc nội dung trước, chạy chức năng sau. -->
-  <script src="content.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="content.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main-content" data-text="skip">Đến nội dung</a>
@@ -16,14 +16,16 @@
     <a class="brand" href="index.html">NAM<span> / </span>MECHANICAL</a>
     <nav aria-label="Menu">
       <a href="index.html" data-text="home">Trang chủ</a>
-      <a href="cv.html">CV</a>
+      <a href="cv.html">Information</a>
       <a href="projects.html" data-text="workspace">Không gian cá nhân</a>
     </nav>
     <button id="language" type="button" aria-label="Switch to English">EN</button>
   </header>
   <main id="main-content">
-<section id="cv">
-      <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h1>CV</h1></div><div class="actions">
+<!-- Information gồm hai section: CV và Language. -->
+    <div class="section-heading" style="padding-top: 40px"><h1>Information</h1></div>
+    <section id="cv" aria-labelledby="cv-title">
+      <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h2 id="cv-title">CV</h2></div><div class="actions">
         <a id="cv-open" class="button secondary" href="assets/LeKhacNam_CV.pdf" target="_blank" rel="noopener" data-text="openPDF">Mở PDF riêng</a>
         <a id="cv-download" class="button" href="assets/LeKhacNam_CV.pdf" download="LeKhacNam_CV.pdf" data-text="download">Tải CV (PDF)</a>
       </div></div>
@@ -32,6 +34,12 @@
       <a class="cv-preview" href="assets/cv-page.png" target="_blank" rel="noopener" aria-label="Mở ảnh CV đầy đủ">
         <img id="cv-preview-image" src="assets/cv-page.png" width="1530" height="1980" alt="CV Lê Khắc Nam — bản xem toàn trang">
       </a>
+    </section>
+    <section id="language-qualifications" aria-labelledby="language-title">
+      <p class="eyebrow" data-text="languageCredentials">BẰNG CẤP NGOẠI NGỮ</p>
+      <h2 id="language-title">Language</h2>
+      <!-- Thêm / sửa chứng chỉ trong danh sách languages của content.js. -->
+      <div id="language-cards" class="cards"></div>
     </section>
 </main>
   <footer>© <span id="year"></span> Lê Khắc Nam · <span data-text="footer">Thiết kế từ từng chi tiết.</span></footer>
