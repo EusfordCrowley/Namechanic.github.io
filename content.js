@@ -21,17 +21,19 @@ window.PROFILE = {
     { title: { vi: "Kỹ năng & công cụ", en: "Skills & tools" }, text: { vi: "Chưa cập nhật.", en: "To be updated." } }
   ],
   // Chứng chỉ ngoại ngữ trong Information → Language.
-  // Sao chép một mục để thêm bằng cấp; url để trống nếu chưa có ảnh/PDF chứng chỉ.
+  // previews là các ảnh xem toàn trang. Mỗi trang PDF cần một ảnh; không có nút tải chứng chỉ.
   languages: [
     {
       title: { vi: "Tiếng Anh", en: "English" },
       description: { vi: "TOEIC Listening & Reading: 780", en: "TOEIC Listening & Reading: 780" },
-      url: ""
+      url: "",
+      previews: ["assets/certificates/toeic.jpg"]
     },
     {
       title: { vi: "Tiếng Nhật", en: "Japanese" },
       description: { vi: "JLPT N5", en: "JLPT N5" },
-      url: ""
+      url: "",
+      previews: ["assets/certificates/jlpt-n5-1.jpg", "assets/certificates/jlpt-n5-2.jpg"]
     }
   ],
   // Dự án công khai: thêm một mục theo ví dụ trong HUONG-DAN.md.

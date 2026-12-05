@@ -3,6 +3,7 @@
    JavaScript chỉ dịch chữ và hiển thị CV / dự án trên đúng trang. */
 const WORDS = {
   vi: {
+    certificateHint:"Bấm vào bằng để xem ảnh lớn.",
     skip:"Đến nội dung", home:"Trang chủ", workspace:"Không gian cá nhân", contact:"Liên hệ",
     viewCV:"Xem Information", languageCredentials:"BẰNG CẤP NGOẠI NGỮ", explore:"Mở không gian cá nhân", illustration:"Minh họa kỹ thuật — không phải dự án thực tế.",
     profile:"HỒ SƠ CHUYÊN MÔN", download:"Tải CV (PDF)", openPDF:"Mở PDF riêng", pdfHint:"Bản xem hiển thị toàn trang. Bấm vào CV để mở ảnh lớn, hoặc tải PDF gốc.", pdfFallback:"Trình duyệt này không hỗ trợ xem PDF trực tiếp.", phone:"Số điện thoại", comingSoon:"Sẽ cập nhật", noCV:"Chưa có file CV PDF.",
@@ -19,6 +20,7 @@ const WORDS = {
      language:"Switch to English", 
   },
   en: {
+    certificateHint:"Tap a certificate to view the full-size image.",
     skip:"Skip to content", home:"Home", workspace:"Personal space", contact:"Contact",
     viewCV:"View Information", languageCredentials:"LANGUAGE QUALIFICATIONS", explore:"Open personal space", illustration:"Engineering illustration — not a real project.",
     profile:"PROFESSIONAL PROFILE", download:"Download CV (PDF)", openPDF:"Open PDF in a new tab", pdfHint:"Full-page preview. Tap the CV to open the full-size image, or download the original PDF.", pdfFallback:"This browser does not support inline PDF viewing.", phone:"Phone", comingSoon:"Coming soon", noCV:"No CV PDF added yet.",
@@ -92,7 +94,27 @@ function render() {
   // Chỉ hiển thị chứng chỉ ở section Language của trang Information.
   if ($("language-cards")) {
     $("language-cards").replaceChildren();
-    PROFILE.languages.forEach(item => $("language-cards").append(makeCard(item)));
+    PROFILE.languages.forEach(item => {
+      const card = makeCard({ ...item, url: "" });
+      // Mỗi chứng chỉ có thể có nhiều trang ảnh; chỉ xem, không tạo nút tải.
+      (item.previews || []).forEach((source, index) => {
+        const url = safeURL(source);
+        if (!url) return;
+        const link = document.createElement("a");
+        link.className = "certificate-preview";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = translated(item.title) + " — " + (language === "vi" ? "trang " : "page ") + (index + 1);
+        image.loading = "lazy";
+        image.decoding = "async";
+        link.append(image);
+        card.append(link);
+      });
+      $("language-cards").append(card);
+    });
   }
   if ($("public-projects")) {
     const area = $("public-projects");
