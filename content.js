@@ -33,7 +33,7 @@ window.PROFILE = {
       title: { vi: "Tiếng Nhật", en: "Japanese" },
       description: { vi: "JLPT N5", en: "JLPT N5" },
       url: "",
-      previews: ["assets/certificates/jlpt-n5-1.jpg", "assets/certificates/jlpt-n5-2.jpg"]
+      previews: ["assets/certificates/n5-certificate-1.jpg", "assets/certificates/n5-certificate-2.jpg"]
     }
   ],
   // Dự án công khai: thêm một mục theo ví dụ trong HUONG-DAN.md.

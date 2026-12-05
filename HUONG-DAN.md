@@ -83,8 +83,8 @@ Menu hiển thị **Information**; file vẫn là **cv.html** để liên kết 
 
 
 ## Ảnh xem bằng cấp
-- File gốc: assets/certificates/toeic.jpg và assets/certificates/jlpt-n5.pdf.
-- Ảnh xem JLPT: jlpt-n5-1.jpg và jlpt-n5-2.jpg trong cùng thư mục.
+- File gốc: assets/certificates/toeic.jpg và assets/certificates/n5-certificate.pdf.
+- Ảnh xem JLPT: n5-certificate-1.jpg và n5-certificate-2.jpg trong cùng thư mục.
 - Trong content.js, mỗi mục languages có danh sách **previews** chứa đường dẫn ảnh.
 - Muốn thay bằng, thay ảnh tương ứng hoặc cập nhật đường dẫn previews. PDF nhiều trang cần xuất đủ ảnh cho từng trang.
 - Không có nút tải bằng cấp. Người xem có thể bấm ảnh để xem lớn.
