@@ -92,30 +92,13 @@ function render() {
     $("cv-preview-image").alt = language === "vi" ? "CV Lê Khắc Nam — bản xem toàn trang" : "Le Khac Nam CV — full-page preview";
   }
   // Chỉ hiển thị chứng chỉ ở section Language của trang Information.
-  if ($("language-cards")) {
-    $("language-cards").replaceChildren();
-    PROFILE.languages.forEach(item => {
-      const card = makeCard({ ...item, url: "" });
-      // Mỗi chứng chỉ có thể có nhiều trang ảnh; chỉ xem, không tạo nút tải.
-      (item.previews || []).forEach((source, index) => {
-        const url = safeURL(source);
-        if (!url) return;
-        const link = document.createElement("a");
-        link.className = "certificate-preview";
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        const image = document.createElement("img");
-        image.src = url;
-        image.alt = translated(item.title) + " — " + (language === "vi" ? "trang " : "page ") + (index + 1);
-        image.loading = "lazy";
-        image.decoding = "async";
-        link.append(image);
-        card.append(link);
-      });
-      $("language-cards").append(card);
-    });
-  }
+  // Ảnh có sẵn trong HTML, vẫn hiển thị khi JavaScript không chạy hoặc còn bị lưu đệm.
+  document.querySelectorAll("[data-qualification]").forEach(card => {
+    const item = PROFILE.languages[Number(card.dataset.qualification)];
+    if (!item) return;
+    card.querySelector("h3").textContent = translated(item.title);
+    card.querySelector("p").textContent = translated(item.description);
+  });
   if ($("public-projects")) {
     const area = $("public-projects");
     area.replaceChildren();

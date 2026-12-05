@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio của Lê Khắc Nam — Kỹ sư thiết kế cơ khí.">
   <title>Information | Lê Khắc Nam</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <!-- Thứ tự quan trọng: đọc nội dung trước, chạy chức năng sau. -->
-  <script src="content.js?v=7" defer></script>
-  <script src="app.js?v=7" defer></script>
+  <script src="content.js?v=8" defer></script>
+  <script src="app.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip" href="#main-content" data-text="skip">Đến nội dung</a>
@@ -23,7 +23,8 @@
   </header>
   <main id="main-content">
 <!-- Information gồm hai section: CV và Language. -->
-    <div class="section-heading" style="padding-top: 40px"><h1>Information</h1></div>
+    <div class="section-heading" style="padding-top: 40px"><h1>Information</h1>
+      <div class="actions" aria-label="Information sections"><a class="button secondary" href="#cv">CV</a><a class="button" href="#language-qualifications">Language</a></div></div>
     <section id="cv" aria-labelledby="cv-title">
       <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h2 id="cv-title">CV</h2></div><div class="actions">
         <a id="cv-open" class="button secondary" href="assets/LeKhacNam_CV.pdf" target="_blank" rel="noopener" data-text="openPDF">Mở PDF riêng</a>
@@ -40,7 +41,25 @@
       <h2 id="language-title">Language</h2>
       <!-- Thêm / sửa chứng chỉ trong danh sách languages của content.js. -->
       <p class="muted" data-text="certificateHint">Bấm vào bằng để xem ảnh lớn.</p>
-      <div id="language-cards" class="cards"></div>
+      <div id="certificate-gallery" class="cards">
+        <article class="card" data-qualification="0">
+          <h3>Tiếng Anh</h3>
+          <p>TOEIC Listening & Reading: 780</p>
+          <a class="certificate-preview" href="assets/certificates/toeic.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="assets/certificates/toeic.jpg" alt="Bằng TOEIC Listening and Reading" decoding="async">
+          </a>
+        </article>
+        <article class="card" data-qualification="1">
+          <h3>Tiếng Nhật</h3>
+          <p>JLPT N5</p>
+          <a class="certificate-preview" href="assets/certificates/jlpt-n5-1.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="assets/certificates/jlpt-n5-1.jpg" alt="Kết quả JLPT N5 — trang 1" decoding="async">
+          </a>
+          <a class="certificate-preview" href="assets/certificates/jlpt-n5-2.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="assets/certificates/jlpt-n5-2.jpg" alt="Kết quả JLPT N5 — trang 2" decoding="async">
+          </a>
+        </article>
+      </div>
     </section>
 </main>
   <footer>© <span id="year"></span> Lê Khắc Nam · <span data-text="footer">Thiết kế từ từng chi tiết.</span></footer>
