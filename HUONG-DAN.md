@@ -88,3 +88,12 @@ Menu hiển thị **Information**; file vẫn là **cv.html** để liên kết 
 - Trong content.js, mỗi mục languages có danh sách **previews** chứa đường dẫn ảnh.
 - Muốn thay bằng, thay ảnh tương ứng hoặc cập nhật đường dẫn previews. PDF nhiều trang cần xuất đủ ảnh cho từng trang.
 - Không có nút tải bằng cấp. Người xem có thể bấm ảnh để xem lớn.
+
+
+## Certificate — bằng cấp và chứng chỉ khác
+- Thứ tự section: **CV → Certificate → Language**.
+- Bằng tốt nghiệp đang dùng ảnh **assets/certificates/mechanical-engineering-degree.jpg**.
+- Chữ Việt/Anh nằm trong danh sách **certificates** của content.js.
+- Để thêm bằng: tải ảnh lên assets/certificates, thêm một mục trong certificates, rồi sao chép thẻ article data-certificate trong cv.html.
+- Đổi số data-certificate theo thứ tự: 0 là mục đầu tiên, 1 là mục thứ hai. Sửa cả href và src thành đường dẫn ảnh mới.
+- Ảnh hiển thị trực tiếp trong HTML, không có nút tải.

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio của Lê Khắc Nam — Kỹ sư thiết kế cơ khí.">
   <title>Information | Lê Khắc Nam</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <!-- Thứ tự quan trọng: đọc nội dung trước, chạy chức năng sau. -->
-  <script src="content.js?v=9" defer></script>
-  <script src="app.js?v=8" defer></script>
+  <script src="content.js?v=10" defer></script>
+  <script src="app.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip" href="#main-content" data-text="skip">Đến nội dung</a>
@@ -22,9 +22,9 @@
     <button id="language" type="button" aria-label="Switch to English">EN</button>
   </header>
   <main id="main-content">
-<!-- Information gồm hai section: CV và Language. -->
+<!-- Information gồm ba section: CV, Certificate và Language. -->
     <div class="section-heading" style="padding-top: 40px"><h1>Information</h1>
-      <div class="actions" aria-label="Information sections"><a class="button secondary" href="#cv">CV</a><a class="button" href="#language-qualifications">Language</a></div></div>
+      <div class="actions" aria-label="Information sections"><a class="button secondary" href="#cv">CV</a><a class="button secondary" href="#certificates">Certificate</a><a class="button" href="#language-qualifications">Language</a></div></div>
     <section id="cv" aria-labelledby="cv-title">
       <div class="section-heading"><div><p class="eyebrow" data-text="profile">HỒ SƠ CHUYÊN MÔN</p><h2 id="cv-title">CV</h2></div><div class="actions">
         <a id="cv-open" class="button secondary" href="assets/LeKhacNam_CV.pdf" target="_blank" rel="noopener" data-text="openPDF">Mở PDF riêng</a>
@@ -35,6 +35,21 @@
       <a class="cv-preview" href="assets/cv-page.png" target="_blank" rel="noopener" aria-label="Mở ảnh CV đầy đủ">
         <img id="cv-preview-image" src="assets/cv-page.png" width="1530" height="1980" alt="CV Lê Khắc Nam — bản xem toàn trang">
       </a>
+    </section>
+    <!-- Bằng cấp khác: thêm ảnh và thẻ tại đây, sửa chữ trong content.js → certificates. -->
+    <section id="certificates" aria-labelledby="certificates-title">
+      <p class="eyebrow" data-text="otherCertificates">BẰNG CẤP & CHỨNG CHỈ KHÁC</p>
+      <h2 id="certificates-title">Certificate</h2>
+      <p class="muted" data-text="certificateHint">Bấm vào bằng để xem ảnh lớn.</p>
+      <div id="degree-gallery" class="cards">
+        <article class="card" data-certificate="0">
+          <h3>Bằng Cử nhân Kỹ thuật Cơ khí</h3>
+          <p>Trường Đại học Bách khoa — Đại học Quốc gia TP. Hồ Chí Minh</p>
+          <a class="certificate-preview" href="assets/certificates/mechanical-engineering-degree.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="assets/certificates/mechanical-engineering-degree.jpg" alt="Bằng Cử nhân Kỹ thuật Cơ khí của Lê Khắc Nam" decoding="async">
+          </a>
+        </article>
+      </div>
     </section>
     <section id="language-qualifications" aria-labelledby="language-title">
       <p class="eyebrow" data-text="languageCredentials">BẰNG CẤP NGOẠI NGỮ</p>

@@ -3,6 +3,7 @@
    JavaScript chỉ dịch chữ và hiển thị CV / dự án trên đúng trang. */
 const WORDS = {
   vi: {
+    otherCertificates:"BẰNG CẤP & CHỨNG CHỈ KHÁC",
     certificateHint:"Bấm vào bằng để xem ảnh lớn.",
     skip:"Đến nội dung", home:"Trang chủ", workspace:"Không gian cá nhân", contact:"Liên hệ",
     viewCV:"Xem Information", languageCredentials:"BẰNG CẤP NGOẠI NGỮ", explore:"Mở không gian cá nhân", illustration:"Minh họa kỹ thuật — không phải dự án thực tế.",
@@ -20,6 +21,7 @@ const WORDS = {
      language:"Switch to English", 
   },
   en: {
+    otherCertificates:"DEGREES & OTHER CERTIFICATES",
     certificateHint:"Tap a certificate to view the full-size image.",
     skip:"Skip to content", home:"Home", workspace:"Personal space", contact:"Contact",
     viewCV:"View Information", languageCredentials:"LANGUAGE QUALIFICATIONS", explore:"Open personal space", illustration:"Engineering illustration — not a real project.",
@@ -91,6 +93,13 @@ function render() {
     $("cv-open").href = url;
     $("cv-preview-image").alt = language === "vi" ? "CV Lê Khắc Nam — bản xem toàn trang" : "Le Khac Nam CV — full-page preview";
   }
+  // Dịch thông tin bằng cấp khác; ảnh giữ sẵn trong HTML để luôn hiển thị.
+  document.querySelectorAll("[data-certificate]").forEach(card => {
+    const item = PROFILE.certificates[Number(card.dataset.certificate)];
+    if (!item) return;
+    card.querySelector("h3").textContent = translated(item.title);
+    card.querySelector("p").textContent = translated(item.description);
+  });
   // Chỉ hiển thị chứng chỉ ở section Language của trang Information.
   // Ảnh có sẵn trong HTML, vẫn hiển thị khi JavaScript không chạy hoặc còn bị lưu đệm.
   document.querySelectorAll("[data-qualification]").forEach(card => {

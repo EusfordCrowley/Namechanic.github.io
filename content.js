@@ -20,6 +20,17 @@ window.PROFILE = {
     { title: { vi: "Học vấn", en: "Education" }, text: { vi: "Chưa cập nhật.", en: "To be updated." } },
     { title: { vi: "Kỹ năng & công cụ", en: "Skills & tools" }, text: { vi: "Chưa cập nhật.", en: "To be updated." } }
   ],
+  // Bằng cấp khác ở Information → Certificate. Thêm thẻ ảnh tương ứng trong cv.html.
+  certificates: [
+    {
+      title: { vi: "Bằng Cử nhân Kỹ thuật Cơ khí", en: "Bachelor of Engineering in Mechanical Engineering" },
+      description: {
+        vi: "Trường Đại học Bách khoa — Đại học Quốc gia TP. Hồ Chí Minh",
+        en: "Ho Chi Minh City University of Technology — Vietnam National University Ho Chi Minh City"
+      },
+      previews: ["assets/certificates/mechanical-engineering-degree.jpg"]
+    }
+  ],
   // Chứng chỉ ngoại ngữ trong Information → Language.
   // previews là các ảnh xem toàn trang. Mỗi trang PDF cần một ảnh; không có nút tải chứng chỉ.
   languages: [
